@@ -168,10 +168,6 @@ This is flipbook-labs/flipbook#658, rewritten to show everything above working t
 
 These came from rewriting real descriptions and seeing what helped.
 
-- **Read it without the headings.** If it still flows as one piece, the structure is working.
-- **The why usually lives in the linked issue.** Start there before writing Problem.
 - **Every name is a small interruption.** Each file or function you mention asks the reader to go remember it. Name the few that help them find their way, and describe the rest in plain words.
 - **Rewrites tend to grow.** When a description comes out longer than the one it replaced, it's usually repeating the diff.
 - **A mechanical consequence isn't news.** If a change only follows from the main one, like a function losing an argument it no longer needs, the diff can say it.
-- **Bullets are for things that are truly parallel,** like a set of flags or setup steps. A list of changes belongs to the diff.
-- **A hard-to-find idea is a signal.** If you can't name the one idea, the pull request may be doing two things.

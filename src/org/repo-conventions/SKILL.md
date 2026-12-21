@@ -10,13 +10,7 @@ The setup and CI conventions for flipbook-labs repos. Apply them from the first 
 
 ## Start a new repo from `repo-template`
 
-Create every new repository from [flipbook-labs/repo-template](https://github.com/flipbook-labs/repo-template), a GitHub template repository that already follows the conventions below:
-
-```sh
-gh repo create flipbook-labs/<name> --template flipbook-labs/repo-template --public --clone
-```
-
-Then work through the checklist in its README. It covers the steps the template can't take: naming the package, writing the README from [`org/write-readme`](../write-readme/SKILL.md), registering the repository in infra's GitHub stack, and the extra setup for apps, CLIs, and Roblox packages. Don't assemble a new repo by copying files out of a sibling.
+Create every new repository from [flipbook-labs/repo-template](https://github.com/flipbook-labs/repo-template), a GitHub template repository that already follows the conventions below. Then work through the checklist in its README. It covers the steps the template can't take: naming the package, writing the README from [`org/write-readme`](../write-readme/SKILL.md), registering the repository in infra's GitHub stack, and the extra setup for apps, CLIs, and Roblox packages. Don't assemble a new repo by copying files out of a sibling.
 
 Why: a copy carries its source repo's quirks, and copies drift from these conventions and from each other. The template gets updated in the same org-wide passes that bump every other repo's pins, so a repo created from it starts current.
 
@@ -25,15 +19,7 @@ Why: a copy carries its source repo's quirks, and copies drift from these conven
 - Actions from implicitly trusted namespaces (`actions/*`, `flipbook-labs/*`) may use version tags.
 - Every other action is pinned to a full commit SHA, with a trailing comment naming the version the SHA corresponds to.
 
-```yaml
-# Trusted namespace: a version tag is fine
-- uses: actions/checkout@v4
-
-# Anything else: full commit SHA, version in a trailing comment
-- uses: some-org/some-action@0123456789abcdef0123456789abcdef01234567 # v1.4.2
-```
-
-Why: a tag is mutable, so a compromised third-party repo can silently repoint it at malicious code. A SHA fixes the exact code CI runs. Tags stay acceptable inside namespaces the org already has to trust (GitHub's own actions and this org's). The `# vX.Y.Z` comment keeps the pin readable and tells the next person what to compare against when bumping.
+Why: the org already has to trust GitHub's own actions and its own, so a tag adds no risk there. Anywhere else, a SHA keeps a compromised repo from repointing a tag at new code.
 
 ## CI jobs time out at about 5 minutes
 
@@ -57,7 +43,7 @@ Why: a `.lute/` script runs locally the same way it runs in CI, gets reviewed an
 
 ## Prefer `@std/*` over `@lute/*` in Lute code
 
-Reach for `@std/*` first: it covers io, process, task, and fs. Drop to `@lute/*` only for a capability std does not expose.
+Reach for `@std/*` first, and drop to `@lute/*` only for a capability std does not expose.
 
 Why: `@std/*` is the stable, portable surface, and keeping the `@lute/*` footprint small keeps scripts easier to move between runtimes and toolchain versions.
 
@@ -75,7 +61,7 @@ This is the opposite of the action-pinning rule above, and deliberately so. A th
 
 ## When not to use
 
-This skill covers repo setup and the CI _policies_ a repo is configured against. For the craft of authoring workflow YAML and actions well (bash safety, YAML minimalism, job structure, naming, bot-PR ergonomics), see [`org/github-actions`](../github-actions/SKILL.md). For Luau code style and the idioms of a `.lute/` script's body, see [`org/write-luau-code`](../write-luau-code/SKILL.md). For test-writing discipline see [`org/write-luau-tests`](../write-luau-tests/SKILL.md), for changelog entry content see [`org/changelog-entries`](../changelog-entries/SKILL.md), and for the voice of any prose you write see [`org/writing-style`](../writing-style/SKILL.md).
+This skill covers repo setup and the CI _policies_ a repo is configured against. For how to write the workflow YAML itself, see [`org/github-actions`](../github-actions/SKILL.md). For the Luau in a `.lute/` script, see [`org/write-luau-code`](../write-luau-code/SKILL.md).
 
 ---
 
@@ -84,5 +70,7 @@ This skill covers repo setup and the CI _policies_ a repo is configured against.
 **Date stamped:** 2026-07-07. Captured from the maintainer's review of the CI and release infrastructure PR for a new repo (flipbook-labs/archivist#4), then corroborated against their review comments across storyteller, changewrite, flipbook-cli, agent-gateway, deploy-storybook, and module-loader: action pinning by trust boundary, 5-minute timeouts, `.luaurc` over `--!strict` headers, workflow logic in `.lute/` scripts, `@std/*` over `@lute/*`, and fetching dev-tool artifacts from upstream `main`. The downloads guidance is stated from Marin's explicit archivist#4 decision (_"Let's just use the main branch"_), which reversed an earlier pin-to-version draft. The `--!nocheck` stance (same scrutiny as an `any` cast, tooling-config boundaries for vendored code, human approval per header) is from their review of agent-skills#14, which corrected an earlier "acceptable on vendored files" draft.
 
 The `repo-template` section records the decision on flipbook-labs/infra#50 to keep one template repository for every kind of repo, updated alongside the org-wide pin bumps.
+
+Updated 2026-12-21 to drop the `gh repo create` command, the pinning example, and the list of what `@std` covers, which the tools and their docs already give an agent.
 
 **Re-verify these claims when this skill next loads:** nothing mechanical. This `org/` skill is doctrine with no single-repo anchors. Its volatile edge is the named tooling (luau-lsp, rokit, Lute's `@std` library) and the luau-lsp `globalTypes` URL: if the repo you are working in has replaced one of these, follow that repo's setup and update this skill with a `.changes/` entry.

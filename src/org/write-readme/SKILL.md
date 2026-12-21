@@ -41,16 +41,7 @@ Two rules hold the shape together:
 
 ## Keep install versions current
 
-Install snippets show the real version, never `latest` or a placeholder. Changewrite keeps them current: add an entry to `version.mirror` in `changewrite.luau` for each version string in the README, with a Lua `pattern` whose one capture is the version without its `v`:
-
-```luau
-version = {
-	mirror = {
-		{ file = "README.md", pattern = "flipbook%-labs/storyteller@([%d%.]+)" },
-		{ file = "README.md", pattern = 'rev = "v([%d%.]+)"' },
-	},
-},
-```
+Install snippets show the real version, never `latest` or a placeholder. Changewrite keeps them current through a `version.mirror` entry in `changewrite.luau` for each version string in the README.
 
 A mirror replaces only the first match of its pattern, and the release fails if the pattern matches nothing. So when the same version string appears twice, such as an Action's `uses:` line in Install and again in Use's workflow, give each copy a pattern that only it matches, for example by including its indentation.
 
@@ -71,13 +62,8 @@ Before a section earns a place in the README, ask: **is this useful to someone u
 Use needs at least one real example, and the example must actually work.
 
 - **Real, not placeholder.** Use a real build command and realistic names (_"Let's use a real rojo build example"_; a display name like `Flipbook Stories`, not `my-input-here`). Readers copy and paste, so a made-up or wrong example breaks their first run.
-- **Real API.** Check every function, field, and flag against the source before it goes in the example.
 - **String requires.** Require packages by string, as in `require("@pkg/Storyteller")`, never by an instance path like `ReplicatedStorage.Packages.Storyteller`.
 - **Watch for characters that break in practice.** Marin hit trouble using `#` in a Roblox place name and cut it from the example. When a value has environment constraints, keep the example inside them and note the constraint.
-
-## Nudge setup toward the right primitives
-
-When the README walks a reader through credentials or configuration, point them at the durable primitive rather than the quick one: for secrets in an action, a GitHub Environment holding the key and variables, not repo-level secrets. The README is where a good default gets established.
 
 ## When not to use
 
@@ -87,7 +73,7 @@ For the prose voice (banned patterns, no em dashes, the self-critic pass), follo
 
 ## Provenance and Maintenance
 
-**Date stamped:** 2026-11-21. The doctrine sections were distilled on 2026-07-07 from Marin's review comments on READMEs across deploy-storybook and agent-gateway. The templates and shared shape were workshopped with Marin on 2026-11-21, modeled on obsidianmd/pele's structure with Type Kana's right-floated icon, and tested by drafting Flipbook, Storyteller, and Changewrite READMEs. Quotes are frozen illustrations, not live pointers into any repo.
+**Date stamped:** 2026-11-21. The doctrine sections were distilled on 2026-07-07 from Marin's review comments on READMEs across deploy-storybook and agent-gateway. The templates and shared shape were workshopped with Marin on 2026-11-21, modeled on obsidianmd/pele's structure with Type Kana's right-floated icon, and tested by drafting Flipbook, Storyteller, and Changewrite READMEs. Quotes are frozen illustrations, not live pointers into any repo. Updated 2026-12-21 to drop the `version.mirror` example, which Changewrite documents, and the GitHub Environments section, which `org/github-actions` carries for actions.
 
 **Re-verify these claims when this skill next loads:**
 

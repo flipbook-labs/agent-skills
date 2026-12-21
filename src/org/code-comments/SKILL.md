@@ -57,16 +57,12 @@ Match the comment density of the surrounding file. One comment that meets the te
 
 ## Delete generated comment slop
 
-Agents tend to comment every few lines by default. When you have generated a block of code, take a pass and delete the comments that only narrate, keeping the rare one that meets the test. Marin says this bluntly in review (_"Just get rid of all the comments please"_, _"Let's remove this and all other agent-made comments in this PR"_). The goal is not zero comments, it is that every surviving comment earns its place. The same applies to generated prose: a README does not need a paragraph explaining an obvious field.
-
-## A good comment names the off-site constraint
-
-The comments worth keeping most often explain a constraint from _outside_ the file that the code cannot show: a platform limit, an API quirk, an environment difference. "ScriptEditorService is not accessible from a Luau execution context, so we cannot use it in CI" stops a future contributor from "fixing" a workaround they do not understand. When a design choice is genuinely uncertain or aspirational, it is fine to say so honestly rather than feign confidence.
+Agents tend to comment every few lines by default. When you have generated a block of code, take a pass and delete the comments that only narrate, keeping the rare one that meets the test. Marin says this bluntly in review (_"Just get rid of all the comments please"_, _"Let's remove this and all other agent-made comments in this PR"_). The goal is not zero comments, it is that every surviving comment earns its place.
 
 ---
 
 ## Provenance and Maintenance
 
-**Date stamped:** 2026-07-07. Doctrine written for the exemplar from storyteller#132, which the maintainer flagged as the house bar for code comments. Updated 2026-07-07 with the refactor "how it used to be" tell, deleting generated comment slop, and naming off-site constraints, from recurring corrections across Changewrite, ModuleLoader, deploy-storybook, and flipbook-cli reviews. Updated 2026-07-13 to cross-link `org/durable-writing`, the cross-cutting root this skill applies to comments.
+**Date stamped:** 2026-07-07. Doctrine written for the exemplar from storyteller#132, which the maintainer flagged as the house bar for code comments. Updated 2026-07-07 with the refactor "how it used to be" tell, deleting generated comment slop, and naming off-site constraints, from recurring corrections across Changewrite, ModuleLoader, deploy-storybook, and flipbook-cli reviews. Updated 2026-07-13 to cross-link `org/durable-writing`, the cross-cutting root this skill applies to comments. Updated 2026-12-21 to fold the off-site-constraint section into the test and the exemplar, which already make its point.
 
 **Re-verify these claims when this skill next loads:** nothing. This `org/` skill carries no single-repo anchors. The exemplar above is a frozen snapshot quoted for illustration, deliberately _not_ a live pointer into Storyteller source (broader-scope skills must avoid single-repo anchors; see CONTRIBUTING.md). It stands on its own even if that file later changes. The doctrine has no volatile layer.

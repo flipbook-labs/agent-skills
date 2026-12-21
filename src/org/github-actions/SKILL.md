@@ -1,12 +1,12 @@
 ---
 name: github-actions
-description: "How to author GitHub Actions workflows and actions well in flipbook-labs: bash safety, YAML minimalism, job structure over repeated step conditions, noun job names, full-platform matrices, SCREAM_SNAKE env vars, bot-PR ergonomics, and action.yml metadata. Use when: writing or reviewing a .github/workflows/*.yml file, an action.yml, or a release/CI automation. For the policies a repo is configured against (action pinning, timeouts, .luaurc strictness) see org/repo-conventions."
+description: "How to author GitHub Actions workflows and actions well in flipbook-labs: bash safety, YAML minimalism, job structure over repeated step conditions, noun job names, full-platform matrices, bot-PR ergonomics, and action.yml metadata. Use when: writing or reviewing a .github/workflows/*.yml file, an action.yml, or a release/CI automation. For the policies a repo is configured against (action pinning, timeouts, .luaurc strictness) see org/repo-conventions."
 type: process
 ---
 
 # GitHub Actions
 
-The craft of writing workflows and actions the way they get reviewed into shape. This skill is the _authoring_ companion to [`org/repo-conventions`](../repo-conventions/SKILL.md): that one sets the policies a repo is configured against (pin actions by trust boundary, ~5-minute timeouts, keep check logic in `.lute/` scripts). This one is how the YAML itself should read.
+The craft of writing workflows and actions the way they get reviewed into shape.
 
 ## Bash steps are strict and symmetric
 
@@ -20,17 +20,13 @@ Remove anything the workflow does not actually use. Unused inputs, a `workflow_d
 
 ## Structure jobs so a condition is written once
 
-Do not tack the same `if:` onto step after step. When a whole section runs only under a condition, lift it into its own job with one job-level `if:`, so downstream jobs can `needs:` it and skip cleanly. Marin: _"I really don't like that we have to tack a condition onto practically every step... Can we restructure things so that we do not need to keep repeating the same condition?"_ A dedicated `detect-changes` job that gates the rest is the usual shape. While you are there, make `concurrency` deliberate: a group on its own serializes overlapping runs by queueing them, which is what a deploy wants. Add `cancel-in-progress: true` only where a newer run should supersede one already in flight (preview builds on a busy PR), never on a job mid-deploy.
+Do not tack the same `if:` onto step after step. When a whole section runs only under a condition, lift it into its own job with one job-level `if:`, so downstream jobs can `needs:` it and skip cleanly. Marin: _"I really don't like that we have to tack a condition onto practically every step... Can we restructure things so that we do not need to keep repeating the same condition?"_ A dedicated `detect-changes` job that gates the rest is the usual shape. While you are there, make `concurrency` deliberate. Add `cancel-in-progress: true` only where a newer run should supersede one already in flight, such as preview builds on a busy PR, and never on a deploy.
 
 ## Name jobs and steps for a reader scanning logs
 
 - **Job names are nouns for what they produce:** `detect-changes`, not `detect-releasable`.
 - **Use an unambiguous verb** where a verb is right: `Publish`, not `Release` (which is also a noun).
 - **Title Case step names, and no parentheticals.** Write `Build`, not `build` and not `Build (verifies dist hygiene)`. If a step needs explaining, the explanation goes in the script it calls, not in its name.
-
-## Environment variables are SCREAM_SNAKE_CASE
-
-Workflow `env:` names are all-caps snake case (`VERSION`, `RELEASE_URL`), which sets them apart from step outputs and expressions at a glance.
 
 ## Keep every platform in the matrix, even a broken one
 
@@ -59,6 +55,6 @@ For the policies this authoring builds on (which actions may use a tag versus a 
 
 ## Provenance and Maintenance
 
-**Date stamped:** 2026-07-07. Distilled from Marin's review comments on release and CI automation across flipbook-cli, changewrite, deploy-storybook, and module-loader (bash `set -euo pipefail`, YAML minimalism, hoisting conditions to jobs, noun job names, full-platform matrices, SCREAM_SNAKE env vars, bot-PR ergonomics, action.yml metadata). Quotes are frozen illustrations, not live pointers into any repo's workflows.
+**Date stamped:** 2026-12-21. Distilled from Marin's review comments on release and CI automation across flipbook-cli, changewrite, deploy-storybook, and module-loader (bash `set -euo pipefail`, YAML minimalism, hoisting conditions to jobs, noun job names, full-platform matrices, SCREAM_SNAKE env vars, bot-PR ergonomics, action.yml metadata). Quotes are frozen illustrations, not live pointers into any repo's workflows.
 
 **Re-verify these claims when this skill next loads:** nothing mechanical. This is `org/` doctrine with no single-repo anchors. If a GitHub Actions feature changes (a new syntax for matrix toleration, a change to environments) or the org adopts a different CI runner, update the affected section and add a `.changes/` entry.

@@ -8,20 +8,7 @@ type: process
 
 A changelog entry is release notes for the people who use the project. It gets read later in the assembled `CHANGELOG.md` by someone who never saw your PR. Write it for them.
 
-Most repos here collect entries as Changewrite `.changes/` files. Each one is a Luau file that returns its fields:
-
-```luau
-return {
-	bump = "patch",
-	category = "Fixes",
-	kind = "controls",
-	summary = "Keep story controls connected after a story reloads.",
-}
-```
-
-The `summary` is the line the reader sees in the changelog, and an optional `body` holds more detail. This skill is about those two and the choices around them. For the field mechanics and each repo's list of kinds, see the repo's own `.changes/README.md`.
-
-A repo on a Changewrite release older than v0.14 still writes Markdown entries, with the fields in frontmatter and the summary as the body. After it upgrades, `changewrite check --fix` converts its pending entries to Luau. From v0.15, the same command also converts `changewrite.toml` to `changewrite.luau`, whose settings are camelCase.
+Most repos here collect entries as Changewrite `.changes/` files. The `summary` is the line the reader sees in the changelog, and an optional `body` holds more detail. This skill is about those two and the choices around them. For the field mechanics and each repo's list of kinds, see the repo's own `.changes/README.md`.
 
 ## Read it in isolation
 
@@ -43,7 +30,7 @@ Most of the time the PR is simply large, and one entry is still right. Collapse 
 A summary has to be scannable. The changelog is read as a list of many entries, and a reader hunting for one fact skips over anything that looks like a paragraph, so a long summary loses the information it carries.
 
 - One short sentence: what changed, and only when it changes what the reader does, why.
-- Keep it to one line of at most 140 characters, which `changewrite check` enforces. A repo can change the limit with `maxSummaryLength`. When a summary runs over, cut content rather than compressing the grammar.
+- Keep it to one line. When a summary runs over the limit `changewrite check` enforces, cut content rather than compressing the grammar.
 - When a change has many parts, name the change and stop. "Add `org/repo-conventions`, the repo setup and CI conventions for flipbook-labs repos." is a complete entry. Following it with a colon and every convention inside the skill turns the entry into a wall of text, and a reader who wants the list opens the skill.
 - Drop implementation detail that does not change how the reader uses the project.
 
@@ -74,9 +61,9 @@ The cross-repo issue link and the in-progress-PR aside both go, because a user c
 
 ## Category, kind, and bump
 
-- **Pick the category from the repo's list.** Each repo sets `categories` in `changewrite.luau`, and Changewrite rejects anything else. The org's repos share `Features`, `Changes`, `Fixes`, `Dependencies`, and `Internal`, in present-tense form, so the assembled notes read the same everywhere.
+- **Pick the category from the repo's list.** The org's repos share `Features`, `Changes`, `Fixes`, `Dependencies`, and `Internal`, in present-tense form, so the assembled notes read the same everywhere.
 - **Put maintenance under `Internal`.** A change nobody using the released artifact can see (CI, release automation, review routing, contributing docs) takes `Internal`. That section starts collapsed in release notes, so the changes a user cares about stay on top.
-- **Pick the kind by where the reader would look.** The kind renders as a chip beside the entry, so a skimming reader can find the changes to the part of the project they use. Choose from the repo's `[kind]` table. A refactor takes the kind of whatever it touches. The project kinds (`docs`, `build`, `tooling`, `packages`, `ci`, `release`, `contributing`) mean the same thing in every repo.
+- **Pick the kind by where the reader would look.** The kind renders as a chip beside the entry, so a skimming reader can find the changes to the part of the project they use. A refactor takes the kind of whatever it touches. The project kinds (`docs`, `build`, `tooling`, `packages`, `ci`, `release`, `contributing`) mean the same thing in every repo.
 - **Use `patch` as the catch-all when the tool offers no "skip".** Changewrite requires a bump on every entry and has no internal or skip level, so a change with no user-facing effect (CI, tooling, a pure refactor) takes `patch`. Marin: _"We're essentially using patch as a catch-all for actual patches and anything else a PR could possibly do since there's no skip option."_
 - **Pick the level by surface area, not by how much the change registers.** `minor` is for surface area a consumer can reach for that did not exist before. `major` is for taking surface area away, or changing it so existing usage breaks. Everything that refines what is already there stays on `patch`, however much a consumer notices it. In agent-skills that means `minor` for a new skill, `major` for retiring or renaming one, and `patch` for an edit to a skill that stays.
 
@@ -84,13 +71,13 @@ The cross-repo issue link and the in-progress-PR aside both go, because a user c
 
 Most entries need none of these. Each one pulls a reader's eye, so it only works when it is rare.
 
-- **`flags`** mark a change that asks the reader to act, written as a list such as `flags = { "Breaking" }`. `Breaking` means existing usage stops working, so it pairs with a `major` bump, and Changewrite gathers those entries under their own heading with a banner. Say what the reader has to do in the body, which opens by default under that heading. `Deprecated` means surface area still works but is going away. `Security` means the update fixes a vulnerability.
-- **`highlight`** names one of the few changes this release's readers should not miss, in a few words such as `Vide renderer`. The entry's summary and body appear under Highlights at the top of the notes. The summary still follows the length rule above.
+- **`flags`** mark a change that asks the reader to act. `Breaking` means existing usage stops working, so it pairs with a `major` bump, and the body says what the reader has to do. `Deprecated` means surface area still works but is going away. `Security` means the update fixes a vulnerability.
+- **`highlight`** names one of the few changes this release's readers should not miss, in a few words such as `Vide renderer`. The summary still follows the length rule above.
 - **`release.md`** opens the notes with one or two sentences on what the release brings, in the audience's terms. It describes the whole release, so it is written while preparing the release rather than by each feature PR.
 
-## Voice
+## When not to use
 
-Everything in [`org/writing-style`](../writing-style/SKILL.md) applies to the body: no em dashes, no hype words, no antithesis framing, then the self-critic pass. This skill governs what to include and for whom. That one governs how it reads.
+This skill governs what to include and for whom. For how it reads, follow [`org/writing-style`](../writing-style/SKILL.md).
 
 ---
 
@@ -101,5 +88,7 @@ Everything in [`org/writing-style`](../writing-style/SKILL.md) applies to the bo
 Updated 2026-11-15 for Changewrite 0.11's rich release notes, which every flipbook-labs repo adopted (flipbook-labs/infra#37): the `kind` chip, the collapsed `Internal` category, `flags`, `highlight`, and `release.md`.
 
 Updated 2026-11-22 for Changewrite v0.15, which writes entries as Luau with a checked one-line `summary` and an optional `body`, capitalizes flag names, and reads settings from `changewrite.luau`. The org's repos move to it under flipbook-labs/infra#47.
+
+Updated 2026-12-21 to drop the entry format, version migration notes, summary limit, and rendering details. Each repo's `.changes/README.md` and `changewrite check` give an agent those, and they change with Changewrite.
 
 **Re-verify these claims when this skill next loads:** nothing. This `org/` skill is pure doctrine with no single-repo anchors. The before/after above is a frozen snapshot quoted for illustration, not a live pointer into Storyteller source. The audience examples (Storyteller as a library, Flipbook as a plugin) are stable facts about the org. When the house approach to changelogs changes, update this skill and add a `.changes/` entry.
