@@ -14,40 +14,24 @@ The routing index (the library's `AGENTS.md`) is an entry point, not the whole r
 
 ## Map the diff to the skills
 
-Take the files the change touches and pull each into the skills that govern it. Run each skill over its files before you finish.
-
-| A change that touches…                                           | Runs through…                                |
-| ---------------------------------------------------------------- | -------------------------------------------- |
-| Luau source (`*.luau`)                                           | `org/write-luau-code`, `org/code-comments`   |
-| Luau tests (`*.spec.luau`)                                       | `org/write-luau-tests`                       |
-| Workflows and actions (`.github/workflows/*.yml`, `action.yml`)  | `org/github-actions`, `org/repo-conventions` |
-| Repo setup, CI policy, `.lute/` scripts                          | `org/repo-conventions`                       |
-| A `.changes/` entry or `CHANGELOG.md`                            | `org/changelog-entries`                      |
-| A README or CONTRIBUTING.md                                      | `org/write-readme`                           |
-| Any prose you generate (PR body, commit message, comments, docs) | `org/writing-style`                          |
-| The shape and scope of the change itself                         | `org/reviewable-changes`                     |
-
-Treat the map as a floor. If a change touches something no row names, find the skill in the index that fits and run it too.
+Take the files the change touches and find the skills in the index that govern each one, including the ones for any prose you wrote and for the shape of the change itself. Run each skill over its files before you finish.
 
 ## Run the critic passes over what you wrote
 
-Two passes catch the most, and both apply only to text and code you generated, never to what a human already wrote:
-
-- **`org/writing-style` self-critic** over every piece of prose in the change. Re-read for the banned patterns and for any claim you did not verify.
-- **`org/code-comments`** over every comment you added. Delete the ones that only narrate, keep the ones that state a constraint the code cannot show.
+Run the `org/writing-style` self-critic over the prose you generated and the `org/code-comments` test over the comments you added. Both apply only to what you wrote, never to what a human already wrote.
 
 ## Feed drift back the same session
 
-The pass is also where you honor the library's maintenance norm. Ask whether anything you just did contradicted or strained a skill you loaded: a rule that read as permission when it should have caught you, an anchor that points at a renamed symbol, a "known bug" you just fixed. If so, fix the skill and add a `.changes/` entry in the same effort. When you are working in this repo, fold that into your PR. When you noticed the drift from a consumer repo, you cannot fix it across the package boundary, so open a separate PR against agent-skills and note the pending fix in your consumer PR. Do not let the observation evaporate because the immediate task is done.
+The pass is also where you catch drift. If anything you just did contradicted or strained a skill you loaded, fix the skill now, following the maintenance norm in the library's `CONTRIBUTING.md`. Do not let the observation evaporate because the immediate task is done.
 
 ## When not to use
 
-This skill is the procedure for applying the others, not a replacement for them. Read each governing skill for its own rules: `org/writing-style` for voice, `org/code-comments` for the comment bar, `org/write-luau-code` for Luau style, `org/github-actions` for workflow craft, `org/changelog-entries` for entry content, `org/reviewable-changes` for scope. For how the library is laid out and how routing works, see the library's `AGENTS.md` and `CONTRIBUTING.md`.
+This skill is how to apply the other skills. Each one holds its own rules, and the library's `AGENTS.md` and `CONTRIBUTING.md` explain how routing works.
 
 ---
 
 ## Provenance and Maintenance
 
-**Date stamped:** 2026-07-09. Written after a changewrite review where an agent read the relevant skills at the start of the session but still shipped a bundled module and missed the maintenance-feedback callout, because nothing re-fired the skills at production time or at task close. The file-type map is derived from the current `org/` skill set. Examples are illustrations, not pointers into any repo's source.
+**Date stamped:** 2026-07-09. Written after a changewrite review where an agent read the relevant skills at the start of the session but still shipped a bundled module and missed the maintenance-feedback callout, because nothing re-fired the skills at production time or at task close. Examples are illustrations, not pointers into any repo's source. Updated 2026-12-21 to drop the file-to-skill table, which repeated the `AGENTS.md` index, and to point at the skills and `CONTRIBUTING.md` instead of restating them.
 
-**Re-verify these claims when this skill next loads:** confirm the file-type map still names live skills. Run `ls src/org` and check that every skill referenced in the table and in "When not to use" still exists under `src/org/<name>/SKILL.md`. If one was renamed or retired, update the row. The routing discipline itself is durable doctrine with no volatile layer.
+**Re-verify these claims when this skill next loads:** confirm `org/writing-style`, `org/code-comments`, `org/github-actions`, and `org/changelog-entries` still exist under `src/org/`. The routing discipline itself is durable doctrine with no volatile layer.
