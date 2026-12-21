@@ -49,7 +49,6 @@ When a workflow opens a PR:
 - **Omit optional metadata until it earns its place.** Leave out `branding:` early rather than filling it in speculatively.
 - **Order the inputs table name, required, description, default.** Put the default last so a reader scans purpose before value.
 - **Nudge users toward GitHub Environments** for credentials in the README (a `production` environment holding the API key and universe id), rather than repo-level secrets.
-- **Keep related action versions aligned.** If a workflow uses both `upload-artifact` and `download-artifact`, pin them to the same major version so they cannot drift apart.
 
 ## When not to use
 
@@ -59,6 +58,6 @@ For the policies this authoring builds on (which actions may use a tag versus a 
 
 ## Provenance and Maintenance
 
-**Date stamped:** 2026-07-07. Distilled from Marin's review comments on release and CI automation across flipbook-cli, changewrite, deploy-storybook, and module-loader (bash `set -euo pipefail`, YAML minimalism, hoisting conditions to jobs, noun job names, full-platform matrices, SCREAM_SNAKE env vars, bot-PR ergonomics, action.yml metadata). Quotes are frozen illustrations, not live pointers into any repo's workflows.
+**Date stamped:** 2026-12-21. Distilled from Marin's review comments on release and CI automation across flipbook-cli, changewrite, deploy-storybook, and module-loader (bash `set -euo pipefail`, YAML minimalism, hoisting conditions to jobs, noun job names, full-platform matrices, SCREAM_SNAKE env vars, bot-PR ergonomics, action.yml metadata). Quotes are frozen illustrations, not live pointers into any repo's workflows.
 
 **Re-verify these claims when this skill next loads:** nothing mechanical. This is `org/` doctrine with no single-repo anchors. If a GitHub Actions feature changes (a new syntax for matrix toleration, a change to environments) or the org adopts a different CI runner, update the affected section and add a `.changes/` entry.
