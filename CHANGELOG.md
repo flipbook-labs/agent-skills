@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.10.1
+
+Changes 2 · Fixes 1
+
+### Changes
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-org-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-org-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-org-light.png" alt="Org" height="18" align="texttop" /></picture> Trim the `org/` skills to guidance an agent can't get from the code, the tools, or their docs. ([#83](https://github.com/flipbook-labs/agent-skills/pull/83))
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-agent-gateway-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-agent-gateway-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-agent-gateway-light.png" alt="AgentGateway" height="18" align="texttop" /></picture> Show agents how to capture and send input to a plugin's widget directly through Studio MCP. ([#81](https://github.com/flipbook-labs/agent-skills/pull/81))
+
+### Fixes
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-org-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-org-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-org-light.png" alt="Org" height="18" align="texttop" /></picture> Stop requiring `upload-artifact` and `download-artifact` on the same major version, since their latest majors differ. ([#82](https://github.com/flipbook-labs/agent-skills/pull/82))
+
 ## v0.10.0
 
 Changes 2 · Fixes 1 · Internal 1
