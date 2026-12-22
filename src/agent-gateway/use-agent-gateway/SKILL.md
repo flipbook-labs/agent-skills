@@ -49,13 +49,14 @@ If an action has asynchronous effects, poll a read-back action in a loop with `t
 
 ## Gotchas
 
-- `screen_capture` captures the 3D viewport only, never plugin dock widgets. To see plugin UI, look for a gateway action that puts it in the viewport, or clone the widget's children into a ScreenGui under `StarterGui`, capture, and destroy the clone.
+- To see a plugin's widget, capture it with `capture_plugin_gui`, in Edit mode. It takes a `plugin_gui_id` from `list_plugin_guis`, which lists only the widgets that are open. Open the widget first, through a gateway action or by setting `Enabled` on it under `PluginGuiService`.
+- `screen_capture` captures the 3D viewport only, never plugin dock widgets. It requires a `datamodel_type`.
 - `screen_capture` also leaves out anything under `CoreGui`.
-- `user_mouse_input` and `user_keyboard_input` only reach the Client data model. In Edit mode, `UserInputService:CreateVirtualInput(widget)` run through `execute_luau` clicks, types, and scrolls in a dock widget, and with no argument it reaches the viewport. It refuses to click anything under `CoreGui`.
+- `user_mouse_input` and `user_keyboard_input` reach a widget in Edit mode when you pass its `plugin_gui_id`. Coordinates match the `AbsolutePosition` of the objects inside the widget, so read the target's position with `execute_luau` and click its center.
 - Prefer gateway actions over simulated input. If you must fall back to input, tell the user, because that is a gap worth a new action.
 
 ## Provenance and Maintenance
 
-**Date stamped:** 2026-11-25. Roblox types, `CoreGui` captures, and Client-only input were checked in Studio. Tag discovery, instructions, and validation are pending PR #13.
+**Date stamped:** 2026-12-20. Widget captures and widget input were checked in Studio on this date, and Roblox types and `CoreGui` captures on 2026-11-25. Tag discovery, instructions, and validation are pending PR #13.
 
 **Re-verify these claims when this skill next loads:** run `scripts/check-drift.luau` with `lute` from the hub root. It reads PR #13's branch in a sibling `../agent-gateway` checkout through `git show`, so it works whatever is checked out, and skips cleanly when the repo or branch is missing. When PR #13 merges, point `REF` in the script at `origin/main` and drop the pending notes above.
