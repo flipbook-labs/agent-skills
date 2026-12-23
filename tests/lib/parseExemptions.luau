@@ -17,7 +17,8 @@ export type Exemptions = {
 }
 
 local function parseAttribute(attributes: string, name: string): string?
-	return attributes:match(`{name}="([^"]*)"`)
+	local value = attributes:match(`{name}="([^"]*)"`)
+	return value
 end
 
 local function parseExemptions(contents: string): Exemptions

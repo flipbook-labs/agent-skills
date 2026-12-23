@@ -1,6 +1,6 @@
 ---
 name: github-actions
-description: "How to author GitHub Actions workflows and actions well in flipbook-labs: bash safety, YAML minimalism, job structure over repeated step conditions, noun job names, full-platform matrices, bot-PR ergonomics, and action.yml metadata. Use when: writing or reviewing a .github/workflows/*.yml file, an action.yml, or a release/CI automation. For the policies a repo is configured against (action pinning, timeouts, .luaurc strictness) see org/repo-conventions."
+description: "How to author GitHub Actions workflows and actions well in flipbook-labs: bash safety, YAML minimalism, job structure over repeated step conditions, noun job names, full-platform matrices, bot-PR ergonomics, and action.yml metadata. Use when: writing or reviewing a .github/workflows/*.yml file, an action.yml, or a release/CI automation. For the policies a repo is configured against (action pinning, timeouts, .config.luau strictness) see org/repo-conventions."
 type: process
 ---
 
