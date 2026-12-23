@@ -2,7 +2,7 @@ return {
 	categories = { "Features", "Changes", "Fixes", "Dependencies", "Internal" },
 	collapsed = { "Dependencies", "Internal" },
 	version = {
-		current = "0.10.1",
+		current = "0.10.2",
 		mirror = {
 			{ file = "pkg.luau" },
 			{ file = "README.md", pattern = 'rev = "v([%d%.]+)"' },
