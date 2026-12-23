@@ -1,6 +1,6 @@
 ---
 name: repo-conventions
-description: "Repo setup and CI conventions for any flipbook-labs repo: starting new repos from the repo-template template repository, pinning GitHub Actions by trust boundary, 5-minute job timeouts, strictness from .luaurc instead of --!strict headers, check logic in .lute/ scripts rather than workflow YAML, @std/* over @lute/*, and fetching dev-tool artifacts from upstream main. Use when: creating a new repo, writing or reviewing a GitHub Actions workflow, adding a CI job, or writing a Lute script."
+description: "Repo setup and CI conventions for any flipbook-labs repo: starting new repos from the repo-template template repository, pinning GitHub Actions by trust boundary, 5-minute job timeouts, strictness from .config.luau instead of --!strict headers, check logic in .lute/ scripts rather than workflow YAML, @std/* over @lute/*, and fetching dev-tool artifacts from upstream main. Use when: creating a new repo, writing or reviewing a GitHub Actions workflow, adding a CI job, or writing a Lute script."
 type: process
 ---
 
@@ -29,11 +29,11 @@ Why: the timeout exists to cut off a hung job, and jobs in these repos finish in
 
 ## No `--!strict` file headers
 
-Do not add `--!strict` headers to Luau source. Strictness is repo-wide state: `.luaurc` sets `"languageMode": "strict"`, and a luau-lsp analyze job in CI enforces it.
+Do not add `--!strict` headers to Luau source. Strictness is repo-wide state: `.config.luau` sets `luau = { languagemode = "strict" }`, and a luau-lsp analyze job in CI enforces it.
 
 Treat `--!nocheck` with the same scrutiny as an `any` cast: occasionally necessary, never routine. For code the repo does not own (vendored dependencies, generated files), the org's pattern is an intentional typechecking boundary in tooling config, such as the ignore globs in the workspace's VSCode `settings.json`, not a header that opts the file out. Never add a `--!nocheck` yourself; it needs a person's explicit approval.
 
-Why: one source of truth. Per-file headers drift (a new file forgets one and silently opts out), while the `.luaurc` setting plus an analyze job covers every file including the ones added tomorrow. A `--!nocheck` header punches a silent hole in that coverage, which is exactly why a human signs off on each one.
+Why: one source of truth. Per-file headers drift (a new file forgets one and silently opts out), while the `.config.luau` setting plus an analyze job covers every file including the ones added tomorrow. A `--!nocheck` header punches a silent hole in that coverage, which is exactly why a human signs off on each one.
 
 ## Check logic lives in `.lute/` scripts, not workflow YAML
 
