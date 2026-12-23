@@ -1,5 +1,5 @@
 -- Type-checks the repo's Luau (the lute tasks and any skill drift-detector
--- scripts) with luau-lsp, in the strict mode declared by .luaurc. The lute
+-- scripts) with luau-lsp, in the strict mode declared by .config.luau. The lute
 -- typedefs are excluded via .vscode/settings.json's ignoreGlobs so only our own
 -- code is reported. Run via `lute run analyze`.
 
