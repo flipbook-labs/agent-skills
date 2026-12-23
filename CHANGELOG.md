@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.10.2
+
+Internal 1
+
+### Internal
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-tooling-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-tooling-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/agent-skills/main/.changes/assets/kind-tooling-light.png" alt="Tooling" height="18" align="texttop" /></picture> Upgrade Lute, luau-lsp, Changewrite, and setup-rokit, and migrate `.luaurc` to `.config.luau`. ([#85](https://github.com/flipbook-labs/agent-skills/pull/85))
+
 ## v0.10.1
 
 Changes 2 · Fixes 1
